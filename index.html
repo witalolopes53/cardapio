@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/css/cardapio.css">
     <title>Cardápio</title>
 </head>
@@ -24,7 +25,7 @@
         <section id="carrinho" class="page">
             <div class="carrinho-container">
                 <div class="carrinho-topo">
-                    <button type="button" class="btn-voltar" onclick="navegarPara('inicio')">&larr; Voltar</button>
+                    <button type="button" class="btn-voltar" data-nav="inicio">&larr; Voltar</button>
                     <h2>Carrinho</h2>
                 </div>
 
@@ -42,8 +43,123 @@
                         </div>
                     </div>
                     <div class="acoes-carrinho">
-                        <button type="button" class="continuar">Continuar comprando</button>
-                        <button type="button" class="finalizar">Finalizar pedido</button>
+                        <button type="button" class="continuar" data-nav="inicio">Continuar comprando</button>
+                        <button type="button" class="finalizar" data-nav="finalizar">Finalizar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finalizar Pedido -->
+        <section id="finalizar" class="page">
+            <div class="carrinho-container finalizar-container">
+                <div class="carrinho-topo">
+                    <button type="button" class="btn-voltar" data-nav="carrinho">&larr; Voltar</button>
+                    <h2>Finalizar Pedido</h2>
+                </div>
+
+                <!-- Resumo de valores e cupom -->
+                <div class="finalizar-card">
+                    <h3>Resumo do pedido</h3>
+
+                    <div class="cupom-box">
+                        <label for="codigo-desconto">Código de desconto</label>
+                        <div class="cupom-input-grupo">
+                            <input type="text" id="codigo-desconto" placeholder="Ex: DESC10" autocomplete="off">
+                            <button type="button" id="btn-aplicar-cupom">Aplicar</button>
+                        </div>
+                        <p id="cupom-feedback" class="cupom-feedback" hidden></p>
+                    </div>
+
+                    <div class="resumo-linhas">
+                        <div class="resumo-linha">
+                            <span>Subtotal</span>
+                            <strong id="checkout-subtotal">R$ 0,00</strong>
+                        </div>
+                        <div class="resumo-linha desconto-linha" id="linha-desconto" hidden>
+                            <span>Desconto (<span id="cupom-ativo-nome"></span>)</span>
+                            <strong id="checkout-desconto">- R$ 0,00</strong>
+                        </div>
+                        <div class="resumo-linha total-linha">
+                            <span>Total</span>
+                            <strong id="checkout-total">R$ 0,00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dados de entrega e pagamento -->
+                <form id="form-finalizar" class="finalizar-card">
+                    <h3>Seus dados</h3>
+
+                    <div class="campo-form">
+                        <label for="cliente-nome">Nome</label>
+                        <input type="text" id="cliente-nome" name="nome" placeholder="Seu nome" required>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="cliente-telefone">Telefone de contato</label>
+                        <input type="tel" id="cliente-telefone" name="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+
+                    <h3>Endereço de entrega</h3>
+
+                    <div class="campo-form">
+                        <label for="endereco-rua">Rua / Avenida</label>
+                        <input type="text" id="endereco-rua" name="rua" placeholder="Nome da rua" required>
+                    </div>
+
+                    <div class="campo-duplo">
+                        <div class="campo-form">
+                            <label for="endereco-numero">Número</label>
+                            <input type="text" id="endereco-numero" name="numero" placeholder="Ex: 123" required>
+                        </div>
+                        <div class="campo-form">
+                            <label for="endereco-bairro">Bairro</label>
+                            <input type="text" id="endereco-bairro" name="bairro" placeholder="Seu bairro" required>
+                        </div>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="endereco-complemento">Complemento / Referência (opcional)</label>
+                        <input type="text" id="endereco-complemento" name="complemento" placeholder="Apto, casa, ponto de referência">
+                    </div>
+
+                    <h3>Forma de pagamento</h3>
+
+                    <div class="campo-form">
+                        <label for="forma-pagamento">Selecione como vai pagar</label>
+                        <select id="forma-pagamento" name="pagamento" required>
+                            <option value="">Escolha uma opção</option>
+                            <option value="Pix">Pix</option>
+                            <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            <option value="Cartão de Débito">Cartão de Débito</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-form" id="campo-troco" hidden>
+                        <label for="valor-troco">Troco para quanto? (opcional)</label>
+                        <input type="text" id="valor-troco" name="troco" placeholder="Ex: R$ 50,00">
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="observacoes">Observações (opcional)</label>
+                        <textarea id="observacoes" name="observacoes" rows="2" placeholder="Ex: Sem cebola, tocar a campainha..."></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="final-container">
+                <div class="card">
+                    <div class="total-org">
+                        <div class="total-descricao">
+                            <span>Total</span>
+                            <strong id="finalizar-total-barra">R$ 0,00</strong>
+                        </div>
+                    </div>
+                    <div class="acoes-carrinho">
+                        <button type="button" class="continuar" data-nav="carrinho">Voltar</button>
+                        <button type="submit" form="form-finalizar" class="finalizar">Enviar no WhatsApp</button>
                     </div>
                 </div>
             </div>
